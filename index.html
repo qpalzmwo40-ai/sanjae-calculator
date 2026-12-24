@@ -163,6 +163,7 @@ button,input{font:inherit}
 .hero-cta:hover{background:rgba(255,255,255,.17); border-color:rgba(255,255,255,.42)}
 .hero-cta .tag{display:inline-block; padding:2px 7px; border-radius:6px; background:#FFD98A; color:#523200; font-size:11.5px; font-weight:800; white-space:nowrap}
 .hero-cta .arrow{font-weight:800; color:#9FC3F7; white-space:nowrap}
+.hero-ctas{display:flex; flex-wrap:wrap; gap:10px}
 
 /* ---------- Cards / layout ---------- */
 main.wrap{margin-top:-48px; position:relative; z-index:2; padding-bottom:36px}
@@ -291,6 +292,7 @@ input[type="text"][aria-invalid="true"]{border-color:var(--red); box-shadow:0 0 
 .mini-cta p{margin:4px 0 10px; font-size:12px; line-height:1.6; color:#C4D6F3}
 .mini-cta a{display:inline-flex; align-items:center; gap:6px; padding:9px 13px; border-radius:10px; background:#fff; color:var(--navy); font-size:12.5px; font-weight:800; text-decoration:none}
 .mini-cta a:hover{background:#EAF2FF}
+.mini-cta .cta-row{display:flex; flex-wrap:wrap; gap:8px}
 
 /* ---------- Notes ---------- */
 .notes-grid{display:grid; grid-template-columns:minmax(0,1fr); gap:10px}
@@ -341,6 +343,7 @@ table.rates{width:100%; border-collapse:collapse; font-size:13.5px}
 .btn-plan:hover{background:#14479E}
 .btn-plan[data-status="pending"]{background:#E9EEF6; color:#475467}
 .btn-plan[data-status="pending"]:hover{background:#DDE5F0}
+.btn-plan + .btn-plan{margin-top:0}
 .plan-status{margin:2px 0 0; font-size:11.5px; color:var(--muted); text-align:center}
 .pkg-note{display:flex; align-items:flex-start; gap:9px; margin-top:14px; padding:11px 13px; border-radius:11px; background:var(--blue-50); border:1px solid #D3E2FC; color:#1D3F86; font-size:12.5px; line-height:1.6; font-weight:600}
 .pkg-note svg{flex:none; width:16px; height:16px; margin-top:2px}
@@ -385,13 +388,19 @@ footer.site .foot-meta{margin:16px 0 0; font-size:12px; line-height:1.7; color:#
     </ul>
 
     <!-- [LIVE] 래피드 판매 페이지 공개됨: https://www.latpeed.com/products/_pyWs (판매 중)
-         [PENDING] 크몽 #975316 은 승인 대기 중 — 승인 후 스크립트 상단 KMONG_URL 한 줄만 실제 URL로 교체하면
-         data-kmong-cta 자리가 자동으로 라이브 링크로 연결됩니다. -->
+         [LIVE] 크몽 #975316 — 2026-12-24 판매 승인 (https://kmong.com/gig/975316) -->
+    <div class="hero-ctas">
     <a class="hero-cta" href="https://www.latpeed.com/products/_pyWs" target="_blank" rel="noopener noreferrer" data-pkg-cta data-status="live">
       <span class="tag">무료 계산기 다음 단계</span>
       <span>전체 체크리스트·공단 서식·자동 계산 엑셀 패키지 보기 (래피드 판매 중 · 12,000원~)</span>
       <span class="arrow" aria-hidden="true">↓</span>
     </a>
+    <a class="hero-cta" href="https://kmong.com/gig/975316" target="_blank" rel="noopener noreferrer" data-kmong-cta data-status="live">
+      <span class="tag">크몽 판매 중</span>
+      <span>전체 체크리스트·공단 서식·자동 계산 엑셀 패키지 보기 (크몽 판매 중 · 12,000원~)</span>
+      <span class="arrow" aria-hidden="true">↓</span>
+    </a>
+    </div>
   </div>
 </header>
 
@@ -616,11 +625,14 @@ footer.site .foot-meta{margin:16px 0 0; font-size:12px; line-height:1.7; color:#
           </div>
         </details>
 
-        <!-- [LIVE] 결과 하단 CTA — 래피드 판매 페이지로 직접 연결 (크몽은 승인 대기 중) -->
+        <!-- [LIVE] 결과 하단 CTA — 래피드·크몽 판매 페이지로 직접 연결 -->
         <div class="mini-cta">
           <strong>예상 금액만으로는 부족합니다 — 신청 순서·서식·기한까지 챙기세요.</strong>
-          <p>2026~2027 산재 신청·휴업급여 실전 체크리스트 PDF 27쪽 + 자동 계산 엑셀(4시트). 현재 래피드에서 판매 중입니다.</p>
-          <a href="https://www.latpeed.com/products/_pyWs" target="_blank" rel="noopener noreferrer" data-pkg-cta data-status="live">래피드에서 패키지 보기 →</a>
+          <p>2026~2027 산재 신청·휴업급여 실전 체크리스트 PDF 27쪽 + 자동 계산 엑셀(4시트). 현재 래피드·크몽에서 판매 중입니다.</p>
+          <div class="cta-row">
+            <a href="https://www.latpeed.com/products/_pyWs" target="_blank" rel="noopener noreferrer" data-pkg-cta data-status="live">래피드에서 패키지 보기 →</a>
+            <a href="https://kmong.com/gig/975316" target="_blank" rel="noopener noreferrer" data-kmong-cta data-status="live">크몽에서 패키지 보기 →</a>
+          </div>
         </div>
       </div>
     </div>
@@ -697,7 +709,7 @@ footer.site .foot-meta{margin:16px 0 0; font-size:12px; line-height:1.7; color:#
   <!-- ================= 패키지 안내 ================= -->
   <section class="block card" id="package-guide" aria-labelledby="pkg-title">
     <h2 id="pkg-title">무료 계산 다음 단계 — 신청부터 수령까지 한 번에</h2>
-    <p class="sub">『2026~2027 산재 신청·휴업급여 실전 체크리스트』는 사고 당일 대응부터 요양급여·휴업급여 신청, 불승인 심사청구(90일)까지 순서대로 정리한 PDF 27쪽과 자동 계산 엑셀(4시트)로 구성되어 있습니다. 현재 래피드에서 판매 중이며, 크몽은 승인 심사 중입니다.</p>
+    <p class="sub">『2026~2027 산재 신청·휴업급여 실전 체크리스트』는 사고 당일 대응부터 요양급여·휴업급여 신청, 불승인 심사청구(90일)까지 순서대로 정리한 PDF 27쪽과 자동 계산 엑셀(4시트)로 구성되어 있습니다. 현재 래피드·크몽에서 판매 중입니다.</p>
 
     <div class="plans">
       <article class="plan">
@@ -714,7 +726,8 @@ footer.site .foot-meta{margin:16px 0 0; font-size:12px; line-height:1.7; color:#
           <li><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>구매 후 질문 답변 1회 (메시지)</li>
         </ul>
         <a class="btn-plan" href="https://www.latpeed.com/products/_pyWs" target="_blank" rel="noopener noreferrer" data-pkg-cta data-plan="standard" data-status="live">래피드에서 보기 →</a>
-        <p class="plan-status">래피드 판매 중 · 크몽 승인 대기</p>
+        <a class="btn-plan" href="https://kmong.com/gig/975316" target="_blank" rel="noopener noreferrer" data-kmong-cta data-plan="standard" data-status="live">크몽에서 보기 →</a>
+        <p class="plan-status">래피드 · 크몽 판매 중</p>
       </article>
 
       <article class="plan featured">
@@ -731,7 +744,8 @@ footer.site .foot-meta{margin:16px 0 0; font-size:12px; line-height:1.7; color:#
           <li><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>구매 후 질문 답변 1회 (메시지)</li>
         </ul>
         <a class="btn-plan" href="https://www.latpeed.com/products/_pyWs" target="_blank" rel="noopener noreferrer" data-pkg-cta data-plan="deluxe" data-status="live">래피드에서 보기 →</a>
-        <p class="plan-status">래피드 판매 중 · 크몽 승인 대기</p>
+        <a class="btn-plan" href="https://kmong.com/gig/975316" target="_blank" rel="noopener noreferrer" data-kmong-cta data-plan="deluxe" data-status="live">크몽에서 보기 →</a>
+        <p class="plan-status">래피드 · 크몽 판매 중</p>
       </article>
 
       <article class="plan">
@@ -745,13 +759,14 @@ footer.site .foot-meta{margin:16px 0 0; font-size:12px; line-height:1.7; color:#
           <li><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>구매 후 질문 답변 2회 (메시지)</li>
         </ul>
         <a class="btn-plan" href="https://www.latpeed.com/products/_pyWs" target="_blank" rel="noopener noreferrer" data-pkg-cta data-plan="premium" data-status="live">래피드에서 보기 →</a>
-        <p class="plan-status">래피드 판매 중 · 크몽 승인 대기</p>
+        <a class="btn-plan" href="https://kmong.com/gig/975316" target="_blank" rel="noopener noreferrer" data-kmong-cta data-plan="premium" data-status="live">크몽에서 보기 →</a>
+        <p class="plan-status">래피드 · 크몽 판매 중</p>
       </article>
     </div>
 
     <div class="pkg-note">
       <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm.75-11.5a.75.75 0 11-1.5 0 .75.75 0 011.5 0zM9.25 9a.75.75 0 000 1.5h.25v3h-.25a.75.75 0 000 1.5h2a.75.75 0 000-1.5H11v-3.75a.75.75 0 00-.75-.75h-1z" clip-rule="evenodd"/></svg>
-      <span>현재 래피드에서 판매 중입니다(옵션 3개 · 12,000 / 19,000 / 25,000원 · 결제 즉시 자동 발송). 크몽(승인 심사 중)은 승인 후 이 페이지에서도 연결됩니다. 판매·환불·파일 전달은 각 판매 플랫폼의 정책을 따릅니다.</span>
+      <span>현재 래피드·크몽에서 판매 중입니다(옵션 3개 · 12,000 / 19,000 / 25,000원 · 결제 즉시 자동 발송). 판매·환불·파일 전달은 각 판매 플랫폼의 정책을 따릅니다.</span>
     </div>
   </section>
 
@@ -811,13 +826,11 @@ footer.site .foot-meta{margin:16px 0 0; font-size:12px; line-height:1.7; color:#
 
   /* ============================================================
      [LIVE] 래피드 판매 페이지 — 2026-12-23 공개 게시 확인 (판매 중)
-     [PENDING] 크몽 #975316 — 승인 대기 중.
-       승인 후 아래 KMONG_URL 한 줄에 실제 상품 URL을 넣고, data-kmong-cta 자리를 추가하면
-       크몽 버튼이 자동으로 라이브 링크로 연결됩니다.
-       예: const KMONG_URL = "https://kmong.com/gig/123456789";
+     [LIVE] 크몽 #975316 — 2026-12-24 판매 승인 (판매 중)
+       data-kmong-cta 버튼은 아래 KMONG_URL 로 자동 연결됩니다.
      ============================================================ */
   const LATPEED_URL = "https://www.latpeed.com/products/_pyWs";
-  const KMONG_URL = ""; // [PENDING] 크몽 #975316 승인 후 실제 상품 URL로 교체
+  const KMONG_URL = "https://kmong.com/gig/975316"; // [LIVE] 크몽 #975316 판매 승인 (2026-12-24)
 
   const YEARS = {
     '2026': {label:'2026년', badge:'2026년 확정', status:'확정', minHourly:10320, maxComp:268299, minComp:82560, minMonthly:2156880, minCompConfirmed:true},
@@ -1169,7 +1182,7 @@ footer.site .foot-meta{margin:16px 0 0; font-size:12px; line-height:1.7; color:#
         a.setAttribute('data-status', 'live');
       });
     }
-    // [PENDING] 크몽 #975316 승인 후 KMONG_URL 이 채워지면 data-kmong-cta 버튼이 자동 연결됩니다.
+    // [LIVE] 크몽 #975316 판매 승인 (2026-12-24) — data-kmong-cta 버튼을 KMONG_URL 로 연결합니다.
     if (KMONG_URL) {
       document.querySelectorAll('[data-kmong-cta]').forEach(function(a){
         a.setAttribute('href', KMONG_URL);
